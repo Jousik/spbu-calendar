@@ -4,35 +4,73 @@ import { writeFileSync, readFileSync } from "node:fs";
 const GROUP = 475000; // 25.Б05-э
 const EXCLUDE = [/Факультатив/i, /Русский язык как иностранный/i, /Траектория 2/i, /Траектория 4/i];
 const WEEKS_BACK = 2, WEEKS_AHEAD = 20;
+const FETCH_MS = 25000;
 
 const pad = n => String(n).padStart(2, "0");
 const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const ics = s => s.replace(/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})/, "$1$2$3T$4$5$6");
 const esc = s => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
 const fold = line => { const out = []; let s = line; while (Buffer.byteLength(s) > 74) { let i = 74; while (Buffer.byteLength(s.slice(0, i)) > 74) i--; out.push(s.slice(0, i)); s = " " + s.slice(i); } out.push(s); return out.join("\r\n"); };
+const fetchText = async (url, headers = {}) => {
+  const res = await fetch(url, { headers, signal: AbortSignal.timeout(FETCH_MS) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return { res, text: await res.text() };
+};
+
+// --- Уроки из журнала (живой ICS site-api) → work.ics ---
+// Делаем первым: даже если timetable.spbu.ru лежит, Apple-уроки всё равно обновятся.
+try {
+  const token = (process.env.JOURNAL_CALENDAR_TOKEN || "").trim();
+  const feed = (process.env.JOURNAL_CALENDAR_URL || "").trim()
+    || (token ? `https://d5datgl25q8gj36lgph9.zj2i1qoy.apigw.yandexcloud.net/site/calendar.ics?token=${encodeURIComponent(token)}` : "");
+  if (!feed) {
+    console.log("Уроки: JOURNAL_CALENDAR_TOKEN не задан, work.ics не трогаю");
+  } else {
+    const { text } = await fetchText(feed, { Accept: "text/calendar" });
+    let body = text;
+    if (!/BEGIN:VCALENDAR/i.test(body)) throw new Error("ответ не ICS");
+    if (/X-WR-CALNAME:/i.test(body)) body = body.replace(/X-WR-CALNAME:.*/i, "X-WR-CALNAME:Уроки");
+    else body = body.replace(/BEGIN:VCALENDAR\r?\n/i, "BEGIN:VCALENDAR\r\nX-WR-CALNAME:Уроки\r\n");
+    if (!/REFRESH-INTERVAL/i.test(body)) {
+      body = body.replace(/X-WR-CALNAME:Уроки/, "X-WR-CALNAME:Уроки\r\nREFRESH-INTERVAL;VALUE=DURATION:PT1H\r\nX-PUBLISHED-TTL:PT1H");
+    }
+    if (!body.endsWith("\n")) body += "\r\n";
+    writeFileSync("work.ics", body.replace(/\r?\n/g, "\r\n"));
+    const n = (body.match(/BEGIN:VEVENT/g) || []).length;
+    console.log(`Уроки: ${n} занятий → work.ics`);
+  }
+} catch (e) { console.log("Уроки не обновлены:", e.message); }
 
 const now = new Date();
 const monday = new Date(now); monday.setDate(now.getDate() - ((now.getDay() + 6) % 7) - 7 * WEEKS_BACK);
 const end = new Date(monday); end.setDate(monday.getDate() + 7 * (WEEKS_BACK + WEEKS_AHEAD));
 
-const events = [];
-for (let d = new Date(monday); d < end; d.setDate(d.getDate() + 28)) {
-  const to = new Date(d); to.setDate(d.getDate() + 28);
-  const r = await fetch(`https://timetable.spbu.ru/api/v1/groups/${GROUP}/events/${iso(d)}/${iso(to)}`, { headers: { Accept: "application/json" } });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  const data = await r.json();
-  for (const day of data.Days || []) for (const e of day.DayStudyEvents || []) {
-    if (EXCLUDE.some(rx => rx.test(e.Subject))) continue;
-    // Предпринимательство, семинары по субботам: подгруппы чередуются по неделям.
-    // 07.11 — 2-я подгруппа, 14.11 — 1-я (Артём в 1-й) → оставляем только недели 1-й подгруппы.
-    if (/Предпринимательство, семинар/.test(e.Subject)) {
-      const wk = Math.round((new Date(e.Start.slice(0, 10)) - new Date("2026-11-07")) / 864e5 / 7);
-      if (wk % 2 === 0) continue;
+let events = [];
+try {
+  for (let d = new Date(monday); d < end; d.setDate(d.getDate() + 28)) {
+    const to = new Date(d); to.setDate(d.getDate() + 28);
+    const { text } = await fetchText(`https://timetable.spbu.ru/api/v1/groups/${GROUP}/events/${iso(d)}/${iso(to)}`, { Accept: "application/json" });
+    const data = JSON.parse(text);
+    for (const day of data.Days || []) for (const e of day.DayStudyEvents || []) {
+      if (EXCLUDE.some(rx => rx.test(e.Subject))) continue;
+      // Предпринимательство, семинары по субботам: подгруппы чередуются по неделям.
+      // 07.11 — 2-я подгруппа, 14.11 — 1-я (Артём в 1-й) → оставляем только недели 1-й подгруппы.
+      if (/Предпринимательство, семинар/.test(e.Subject)) {
+        const wk = Math.round((new Date(e.Start.slice(0, 10)) - new Date("2026-11-07")) / 864e5 / 7);
+        if (wk % 2 === 0) continue;
+      }
+      events.push(e);
     }
-    events.push(e);
   }
+  if (!events.length) throw new Error("Пустое расписание — файл не перезаписываю");
+} catch (e) {
+  console.log("СПбГУ/зал не обновлены:", e.message);
+  events = [];
 }
-if (!events.length) throw new Error("Пустое расписание — файл не перезаписываю");
+if (!events.length) {
+  console.log("Оставляю прежние spbu.ics / gym.ics");
+  process.exit(0);
+}
 
 const stamp = ics(new Date().toISOString().slice(0, 19)) + "Z";
 const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//spbu-calendar//RU", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
@@ -148,27 +186,3 @@ writeFileSync("gym.ics", [...gymHeader, ...gymLines, "END:VCALENDAR"].join("\r\n
 console.log(`OK: ${seen.size} занятий`);
 
 // Прогулки/режим-привычки отключены по запросу Артёма — routine.ics не трогаем.
-
-// --- Уроки из журнала (живой ICS site-api) → work.ics ---
-try {
-  const token = (process.env.JOURNAL_CALENDAR_TOKEN || "").trim();
-  const feed = (process.env.JOURNAL_CALENDAR_URL || "").trim()
-    || (token ? `https://d5datgl25q8gj36lgph9.zj2i1qoy.apigw.yandexcloud.net/site/calendar.ics?token=${encodeURIComponent(token)}` : "");
-  if (!feed) {
-    console.log("Уроки: JOURNAL_CALENDAR_TOKEN не задан, work.ics не трогаю");
-  } else {
-    const res = await fetch(feed, { headers: { Accept: "text/calendar" } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    let ics = await res.text();
-    if (!/BEGIN:VCALENDAR/i.test(ics)) throw new Error("ответ не ICS");
-    if (/X-WR-CALNAME:/i.test(ics)) ics = ics.replace(/X-WR-CALNAME:.*/i, "X-WR-CALNAME:Уроки");
-    else ics = ics.replace(/BEGIN:VCALENDAR\r?\n/i, "BEGIN:VCALENDAR\r\nX-WR-CALNAME:Уроки\r\n");
-    if (!/REFRESH-INTERVAL/i.test(ics)) {
-      ics = ics.replace(/X-WR-CALNAME:Уроки/, "X-WR-CALNAME:Уроки\r\nREFRESH-INTERVAL;VALUE=DURATION:PT1H\r\nX-PUBLISHED-TTL:PT1H");
-    }
-    if (!ics.endsWith("\n")) ics += "\r\n";
-    writeFileSync("work.ics", ics.replace(/\r?\n/g, "\r\n"));
-    const n = (ics.match(/BEGIN:VEVENT/g) || []).length;
-    console.log(`Уроки: ${n} занятий → work.ics`);
-  }
-} catch (e) { console.log("Уроки не обновлены:", e.message); }
