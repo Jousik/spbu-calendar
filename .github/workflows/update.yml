@@ -16,8 +16,9 @@ jobs:
       - run: node build.mjs
         env:
           TZ: Europe/Moscow
+          JOURNAL_CALENDAR_TOKEN: ${{ secrets.JOURNAL_CALENDAR_TOKEN }}
       - run: |
           git config user.name "calendar-bot"
           git config user.email "calendar-bot@users.noreply.github.com"
-          git add spbu.ics gym.ics routine.ics
+          git add spbu.ics gym.ics routine.ics work.ics
           git diff --cached --quiet || (git commit -m "Обновление расписания" && git push)
