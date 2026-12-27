@@ -17,155 +17,8 @@ TZNAME:MSK
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:20261207T104500Траектория3В1В2Английскийязыкпрактическоезанятие@spbu-25b05
-DTSTAMP:20261227T194352Z
-DTSTART;TZID=Europe/Moscow:20261207T104500
-DTEND;TZID=Europe/Moscow:20261207T124500
-SUMMARY:Траектория 3 (В1 – В2). Английский язы
- к\, практическое занятие
-LOCATION:Таврическая улица\, д. 21-23-25\, лит. А\, 6
- 7
-DESCRIPTION:Купранец Е. Н.\, старший преподават
- ель
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:20261207T123000Траектория3В1В2Английскийязыкпрактическоезанятие@spbu-25b05
-DTSTAMP:20261227T194352Z
-DTSTART;TZID=Europe/Moscow:20261207T123000
-DTEND;TZID=Europe/Moscow:20261207T140000
-SUMMARY:⚠️ Траектория 3 (В1 – В2). Английский 
- язык\, практическое занятие
-LOCATION:Радищева улица\, д. 39\, лит. Д\, пом. 1-Н\
- , 13
-DESCRIPTION:Удинская А. Г.\, старший преподават
- ель\nаудитория изменена\, замена препода
- вателя
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:20261207T150000Бухгалтерскийучетконтрольнаяработа@spbu-25b05
-DTSTAMP:20261227T194352Z
-DTSTART;TZID=Europe/Moscow:20261207T150000
-DTEND;TZID=Europe/Moscow:20261207T163000
-SUMMARY:⚠️ Бухгалтерский учет\, контрольна
- я работа
-LOCATION:Чайковского улица\, д. 62\, лит. А\, 302\; 
- Чайковского улица\, д. 62\, лит. А\, 303
-DESCRIPTION:Терентьева Т. О.\, доцент\nаудитори
- я изменена
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:20261209T090000Теориявероятностейиматематическаястатистикапрактическоезанятие@spbu-25b05
-DTSTAMP:20261227T194352Z
-DTSTART;TZID=Europe/Moscow:20261209T090000
-DTEND;TZID=Europe/Moscow:20261209T103000
-SUMMARY:Теория вероятностей и математическ
- ая статистика\, практическое занятие
-LOCATION:Радищева улица\, д. 39\, лит. Д\, пом. 1-Н\
- , 23
-DESCRIPTION:Панкратова Я. Б.\, доцент
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:20261209T104500Теориявероятностейиматематическаястатистикалекция@spbu-25b05
-DTSTAMP:20261227T194352Z
-DTSTART;TZID=Europe/Moscow:20261209T104500
-DTEND;TZID=Europe/Moscow:20261209T121500
-SUMMARY:Теория вероятностей и математическ
- ая статистика\, лекция
-LOCATION:Радищева улица\, д. 39\, лит. Д\, пом. 1-Н\
- , 20
-DESCRIPTION:Панкратова Я. Б.\, доцент
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:20261210T111500Макроэкономикасеминар@spbu-25b05
-DTSTAMP:20261227T194352Z
-DTSTART;TZID=Europe/Moscow:20261210T111500
-DTEND;TZID=Europe/Moscow:20261210T124500
-SUMMARY:Макроэкономика\, семинар
-LOCATION:Таврическая улица\, д. 21-23-25\, лит. А\, 7
- 9
-DESCRIPTION:Дубянский А. Н.\, профессор
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:20261210T150000ЭлективПредпринимательстволекция@spbu-25b05
-DTSTAMP:20261227T194352Z
-DTSTART;TZID=Europe/Moscow:20261210T150000
-DTEND;TZID=Europe/Moscow:20261210T163000
-SUMMARY:Электив. Предпринимательство\, лекц
- ия
-LOCATION:Таврическая улица\, д. 21-23-25\, лит. А\, 9
- 3
-DESCRIPTION:Кораблева О. Н.\, профессор
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:20261211T131500Экономикаисоциологиятрудалекция@spbu-25b05
-DTSTAMP:20261227T194352Z
-DTSTART;TZID=Europe/Moscow:20261211T131500
-DTEND;TZID=Europe/Moscow:20261211T144500
-SUMMARY:Экономика и социология труда\, лекци
- я
-LOCATION:Радищева улица\, д. 39\, лит. Д\, пом. 1-Н\
- , 16
-DESCRIPTION:Карапетян Р. В.\, доцент
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:20261211T150000Экономикаисоциологиятрудаконтрольнаяработа@spbu-25b05
-DTSTAMP:20261227T194352Z
-DTSTART;TZID=Europe/Moscow:20261211T150000
-DTEND;TZID=Europe/Moscow:20261211T163000
-SUMMARY:Экономика и социология труда\, контр
- ольная работа
-LOCATION:Радищева улица\, д. 39\, лит. Д\, пом. 1-Н\
- , 16
-DESCRIPTION:Карапетян Р. В.\, доцент
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:20261212T113000ЭлективПредпринимательствосеминар@spbu-25b05
-DTSTAMP:20261227T194352Z
-DTSTART;TZID=Europe/Moscow:20261212T113000
-DTEND;TZID=Europe/Moscow:20261212T130000
-SUMMARY:⚠️ Электив. Предпринимательство\, с
- еминар
-LOCATION:Чайковского улица\, д. 62\, лит. А\, 412
-DESCRIPTION:Дудаков Г. С.\, преподаватель\nврем
- я изменено\, аудитория изменена
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:20261212T131500ЭлективПредпринимательствосеминар@spbu-25b05
-DTSTAMP:20261227T194352Z
-DTSTART;TZID=Europe/Moscow:20261212T131500
-DTEND;TZID=Europe/Moscow:20261212T144500
-SUMMARY:⚠️ Электив. Предпринимательство\, с
- еминар
-LOCATION:Чайковского улица\, д. 62\, лит. А\, 412
-DESCRIPTION:Дудаков Г. С.\, преподаватель\nауди
- тория изменена
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-UID:20261212T150000ЭлективПредпринимательствосеминар@spbu-25b05
-DTSTAMP:20261227T194352Z
-DTSTART;TZID=Europe/Moscow:20261212T150000
-DTEND;TZID=Europe/Moscow:20261212T163000
-SUMMARY:⚠️ Электив. Предпринимательство\, с
- еминар
-LOCATION:Чайковского улица\, д. 62\, лит. А\, 412
-DESCRIPTION:Дудаков Г. С.\, преподаватель\nауди
- тория изменена
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
 UID:20261214T104500Траектория3В1В2Английскийязыкпрактическоезанятие@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20261214T104500
 DTEND;TZID=Europe/Moscow:20261214T121500
 SUMMARY:Траектория 3 (В1 – В2). Английский язы
@@ -178,7 +31,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20261216T090000Теориявероятностейиматематическаястатистикапрактическоезанятие@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20261216T090000
 DTEND;TZID=Europe/Moscow:20261216T103000
 SUMMARY:⚠️ Теория вероятностей и математич
@@ -191,7 +44,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20261216T104500Теориявероятностейиматематическаястатистикаконтрольнаяработа@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20261216T104500
 DTEND;TZID=Europe/Moscow:20261216T121500
 SUMMARY:⚠️ Теория вероятностей и математич
@@ -204,7 +57,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20261217T160000ЭлективПредпринимательствозачёт@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20261217T160000
 DTEND;TZID=Europe/Moscow:20261217T164500
 SUMMARY:Электив. Предпринимательство\, зачё
@@ -215,7 +68,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20261217T183000ЭлективПредпринимательствопоказработ@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20261217T183000
 DTEND;TZID=Europe/Moscow:20261217T191500
 SUMMARY:Электив. Предпринимательство\, пока
@@ -226,7 +79,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20261218T131500Экономикаисоциологиятрудаконсультациягрупповая@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20261218T131500
 DTEND;TZID=Europe/Moscow:20261218T144500
 SUMMARY:Экономика и социология труда\, консу
@@ -238,7 +91,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20261218T150000Экономикаисоциологиятрудазачёт@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20261218T150000
 DTEND;TZID=Europe/Moscow:20261218T163000
 SUMMARY:Экономика и социология труда\, зачёт
@@ -249,7 +102,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20261218T170000Экономикаисоциологиятрудапоказработ@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20261218T170000
 DTEND;TZID=Europe/Moscow:20261218T174500
 SUMMARY:Экономика и социология труда\, показ
@@ -261,7 +114,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20261221T104500Траектория3В1В2Английскийязыкзачёт@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20261221T104500
 DTEND;TZID=Europe/Moscow:20261221T121500
 SUMMARY:Траектория 3 (В1 – В2). Английский язы
@@ -273,7 +126,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20261224T131500ЭлективПредпринимательствозачётпересдача@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20261224T131500
 DTEND;TZID=Europe/Moscow:20261224T140000
 SUMMARY:Электив. Предпринимательство\, зачё
@@ -284,7 +137,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20261224T150000ЭлективПредпринимательствопоказработ@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20261224T150000
 DTEND;TZID=Europe/Moscow:20261224T154500
 SUMMARY:Электив. Предпринимательство\, пока
@@ -295,7 +148,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20261225T150000Экономикаисоциологиятрудазачётпересдача@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20261225T150000
 DTEND;TZID=Europe/Moscow:20261225T163000
 SUMMARY:⚠️ Экономика и социология труда\, з
@@ -308,7 +161,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20261225T170000Экономикаисоциологиятрудапоказработ@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20261225T170000
 DTEND;TZID=Europe/Moscow:20261225T174500
 SUMMARY:⚠️ Экономика и социология труда\, п
@@ -321,7 +174,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20261228T123000Траектория3В1В2Английскийязыкзачётпересдача@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20261228T123000
 DTEND;TZID=Europe/Moscow:20261228T140000
 SUMMARY:Траектория 3 (В1 – В2). Английский язы
@@ -333,7 +186,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20270109T110000Теориявероятностейиматематическаястатистикаконсультациягрупповая@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20270109T110000
 DTEND;TZID=Europe/Moscow:20270109T123000
 SUMMARY:Теория вероятностей и математическ
@@ -345,7 +198,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20270111T110000Теориявероятностейиматематическаястатистикаэкзамен@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20270111T110000
 DTEND;TZID=Europe/Moscow:20270111T123000
 SUMMARY:Теория вероятностей и математическ
@@ -357,7 +210,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20270114T110000Организационноеповедениеконсультациягрупповая@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20270114T110000
 DTEND;TZID=Europe/Moscow:20270114T123000
 SUMMARY:Организационное поведение\, консуль
@@ -369,7 +222,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20270115T110000Организационноеповедениеэкзамен@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20270115T110000
 DTEND;TZID=Europe/Moscow:20270115T123000
 SUMMARY:Организационное поведение\, экзамен
@@ -380,7 +233,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20270115T140000Организационноеповедениепоказработ@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20270115T140000
 DTEND;TZID=Europe/Moscow:20270115T153000
 SUMMARY:Организационное поведение\, показ р
@@ -392,7 +245,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20270118T110000Макроэкономикаконсультациягрупповая@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20270118T110000
 DTEND;TZID=Europe/Moscow:20270118T123000
 SUMMARY:Макроэкономика\, консультация групп
@@ -403,7 +256,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20270118T130000Теориявероятностейиматематическаястатистикапоказработ@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20270118T130000
 DTEND;TZID=Europe/Moscow:20270118T143000
 SUMMARY:Теория вероятностей и математическ
@@ -415,7 +268,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20270119T110000Макроэкономикаэкзамен@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20270119T110000
 DTEND;TZID=Europe/Moscow:20270119T123000
 SUMMARY:Макроэкономика\, экзамен
@@ -425,7 +278,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20270122T110000Бухгалтерскийучетконсультациягрупповая@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20270122T110000
 DTEND;TZID=Europe/Moscow:20270122T123000
 SUMMARY:Бухгалтерский учет\, консультация г
@@ -437,7 +290,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20270125T110000Бухгалтерскийучетэкзамен@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20270125T110000
 DTEND;TZID=Europe/Moscow:20270125T123000
 SUMMARY:Бухгалтерский учет\, экзамен
@@ -453,7 +306,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20270126T130000Макроэкономикапоказработ@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20270126T130000
 DTEND;TZID=Europe/Moscow:20270126T143000
 SUMMARY:Макроэкономика\, показ работ
@@ -463,7 +316,7 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:20270127T150000Бухгалтерскийучетпоказработ@spbu-25b05
-DTSTAMP:20261227T194352Z
+DTSTAMP:20261227T234958Z
 DTSTART;TZID=Europe/Moscow:20270127T150000
 DTEND;TZID=Europe/Moscow:20270127T163000
 SUMMARY:Бухгалтерский учет\, показ работ
